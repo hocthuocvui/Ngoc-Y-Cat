@@ -29,3 +29,6 @@ CSV: id,type,title,node,source,fields (JSON). Thêm dữ liệu chuyên môn the
 
 ## Phạm vi phiên bản 1.0
 Cấu trúc thư mục, dữ liệu thuốc kế thừa, nhập/xuất, liên kết, ghi chú, ward, học tập và PWA. Các dữ liệu lâm sàng, quy tắc biện chứng, OSCE chuẩn trường, bản đồ huyệt giải phẫu và ca lâm sàng sẽ cần nguồn do Ngọc cung cấp; không có AI chấm chẩn đoán hay đồng bộ trực tuyến. Sơ đồ cơ thể chỉ là bộ chọn vùng.
+
+## 1.1
+Bổ sung cấu trúc Tứ chẩn nhiều tầng, cây mở/thu gọn, cẩm nang bệnh lý với bộ lọc, so sánh dược liệu từ tài liệu gốc, chế độ nhận diện, trình tạo câu hỏi có trường riêng, liên kết ID bằng danh sách, đối chiếu từ khóa, đánh dấu câu hỏi và liên kết đối chiếu phiếu đi buồng. Nội dung lâm sàng chưa có nguồn vẫn để trống.

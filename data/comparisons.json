@@ -1,0 +1,515 @@
+{
+  "groups": [
+    {
+      "type": "shape",
+      "cat": "Cành non",
+      "names": [
+        "Quế chi",
+        "Tang chi"
+      ],
+      "photos": [
+        3,
+        1
+      ]
+    },
+    {
+      "type": "shape",
+      "cat": "Rễ",
+      "names": [
+        "Bạch chỉ",
+        "Cát căn"
+      ],
+      "photos": [
+        35,
+        24
+      ]
+    },
+    {
+      "type": "shape",
+      "cat": "Rễ",
+      "names": [
+        "Bạch mao căn",
+        "Ma hoàng"
+      ],
+      "photos": [
+        31,
+        9
+      ],
+      "note": "Tiêu đề tài liệu ghi “Mạch mao căn”, nhưng nhãn ảnh là Bạch mao căn."
+    },
+    {
+      "type": "shape",
+      "cat": "Rễ",
+      "names": [
+        "Thổ phục linh"
+      ],
+      "photos": [
+        10
+      ]
+    },
+    {
+      "type": "shape",
+      "cat": "Rễ",
+      "names": [
+        "Thăng ma",
+        "Ô dược"
+      ],
+      "photos": [
+        14,
+        29
+      ],
+      "note": "Ảnh đối chiếu có chú thích Thăng ma và Ô dược."
+    },
+    {
+      "type": "shape",
+      "cat": "Rễ",
+      "names": [
+        "Phụ tử"
+      ],
+      "photos": [
+        5
+      ]
+    },
+    {
+      "type": "shape",
+      "cat": "Rễ",
+      "names": [
+        "Tri mẫu"
+      ],
+      "photos": [
+        33
+      ]
+    },
+    {
+      "type": "shape",
+      "cat": "Rễ",
+      "names": [
+        "Hoàng liên"
+      ],
+      "photos": [
+        13
+      ]
+    },
+    {
+      "type": "shape",
+      "cat": "Rễ",
+      "names": [
+        "Long đởm thảo"
+      ],
+      "photos": [
+        2
+      ]
+    },
+    {
+      "type": "shape",
+      "cat": "Lá và hoa",
+      "names": [
+        "Kinh giới",
+        "Tía tô",
+        "Diệp hạ châu",
+        "Nhân trần",
+        "Cỏ mực"
+      ],
+      "photos": [
+        15,
+        28,
+        36,
+        11,
+        6,
+        32
+      ]
+    },
+    {
+      "type": "shape",
+      "cat": "Lá và hoa",
+      "names": [
+        "Tang diệp",
+        "Lá lốt",
+        "Hy thiêm",
+        "Hoắc hương"
+      ],
+      "photos": [
+        23,
+        19,
+        26
+      ]
+    },
+    {
+      "type": "shape",
+      "cat": "Lá và hoa",
+      "names": [
+        "Đạm trúc diệp"
+      ],
+      "photos": [
+        21,
+        26,
+        19
+      ]
+    },
+    {
+      "type": "shape",
+      "cat": "Quả",
+      "names": [
+        "Ngưu bàng tử",
+        "Mạn kinh tử",
+        "Tiểu hồi"
+      ],
+      "photos": [
+        4,
+        34,
+        16
+      ],
+      "note": "Tiêu đề ghi “Quả tiểu”, nhãn ảnh xác nhận Tiểu hồi."
+    },
+    {
+      "type": "shape",
+      "cat": "Quả",
+      "names": [
+        "Xa tiền tử",
+        "Thảo quyết minh",
+        "Qua lâu nhân",
+        "Ké đầu ngựa"
+      ],
+      "photos": [
+        22
+      ],
+      "note": "Hình minh họa trong tài liệu còn có Ngưu bàng tử và Mạn kinh tử; Quyết minh tử được đối chiếu với mục Thảo quyết minh trong kho."
+    },
+    {
+      "type": "shape",
+      "cat": "Quả",
+      "names": [
+        "Thảo quả",
+        "Sa nhân",
+        "Liên kiều",
+        "Chi tử"
+      ],
+      "photos": [
+        8,
+        7,
+        18,
+        20
+      ],
+      "note": "Tiêu đề ghi Thảo quả – Sa nhân; hai ảnh tiếp theo có nhãn Liên kiều và Chi tử nên được hiển thị để đối chiếu cùng."
+    },
+    {
+      "type": "shape",
+      "cat": "Vỏ",
+      "names": [
+        "Nhục quế",
+        "Địa cốt bì"
+      ],
+      "photos": [
+        30,
+        17,
+        25
+      ]
+    },
+    {
+      "type": "shape",
+      "cat": "Mẫu màu vàng",
+      "names": [
+        "Hoàng bá"
+      ],
+      "photos": [
+        27
+      ]
+    },
+    {
+      "type": "shape",
+      "cat": "Mẫu màu vàng",
+      "names": [
+        "Đinh hương"
+      ],
+      "photos": [
+        12
+      ],
+      "note": "Đặt trong mục “Vàng” theo tài liệu của Ngọc."
+    },
+    {
+      "type": "part",
+      "cat": "Rễ và thân rễ",
+      "names": [
+        "Khương hoạt",
+        "Uy linh tiên",
+        "Tế tân"
+      ]
+    },
+    {
+      "type": "part",
+      "cat": "Toàn cây bỏ rễ",
+      "names": [
+        "Đạm trúc diệp"
+      ]
+    }
+  ],
+  "notes": {
+    "Tang chi": {
+      "group": "Khu phong trừ thấp",
+      "part": "Cành non",
+      "uses": "Thông lợi khớp, lợi thủy",
+      "taste": "Đắng bình",
+      "meridian": "Can"
+    },
+    "Tang ký sinh": {
+      "group": "Khu phong trừ thấp (theo nhóm trong bảng)",
+      "part": "Thân cành",
+      "uses": "Mạnh gân cốt, bổ Can Thận. Lợi sữa, an thai",
+      "meridian": "Can, Thận"
+    },
+    "Tang diệp": {
+      "group": "Tuyên tán phong nhiệt",
+      "part": "Lá",
+      "uses": "Thanh Phế chỉ khái. Thanh Can minh mục",
+      "taste": "Đắng, ngọt, hàn",
+      "meridian": "Can, Phế"
+    },
+    "Đạm trúc diệp": {
+      "group": "Tân lương giải biểu",
+      "part": "Toàn bộ cây bỏ rễ",
+      "uses": "Lợi tiểu. Trừ phiền nhiệt",
+      "taste": "Nhạt, ngọt, hàn",
+      "meridian": "Tâm, Phế, Tiểu trường"
+    },
+    "Khương hoạt": {
+      "group": "Khu phong trừ thấp",
+      "part": "Rễ và thân rễ",
+      "uses": "Tán phong hàn, chỉ thống",
+      "taste": "Cay, đắng, ôn",
+      "meridian": "Can, Thận, Bàng quang"
+    },
+    "Khương hoàng": {
+      "group": "Phá huyết",
+      "part": "Thân rễ",
+      "uses": "Lợi mật, lợi niệu, chỉ thống",
+      "meridian": "Can, Tỳ"
+    },
+    "Bạch tật lê": {
+      "group": "Bình Can tức phong",
+      "part": "Quả",
+      "uses": "Minh mục, chỉ dương",
+      "taste": "Cay, đắng, ấm, độc",
+      "meridian": "Phế, Can"
+    },
+    "Bạch chỉ": {
+      "group": "Phát tán phong hàn",
+      "part": "Rễ",
+      "uses": "Bài nùng",
+      "taste": "Cay ấm",
+      "meridian": "Phế, Vị, Đại trường"
+    },
+    "Ma hoàng": {
+      "group": "Phát tán phong hàn",
+      "part": "Toàn thân bỏ rễ và đốt",
+      "uses": "Thông khí",
+      "taste": "Cay, ấm, đắng",
+      "meridian": "Phế, Bàng quang"
+    },
+    "Thăng ma": {
+      "group": "Tuyên tán phong nhiệt",
+      "part": "Thân rễ",
+      "uses": "Thăng dương khí, thấu chẩn",
+      "taste": "Cay, hơi ngọt, hơi hàn",
+      "meridian": "Phế, Tỳ, Vị, Đại trường"
+    },
+    "Uy linh tiên": {
+      "part": "Rễ và thân rễ",
+      "group": "Khu phong trừ thấp"
+    },
+    "Tế tân": {
+      "part": "Rễ và thân rễ",
+      "group": "Tân ôn giải biểu"
+    }
+  },
+  "visual": {
+    "Quế chi": "Trong túi mẫu: nhiều lát tròn hoặc bầu dục nhỏ, viền nâu sẫm rõ, mặt cắt sáng hơn.",
+    "Tang chi": "Trong túi mẫu: lát tròn đến bầu dục, mặt cắt vàng nhạt, nhiều lát lớn hơn và sáng hơn Quế chi trong ảnh đối chiếu.",
+    "Bạch chỉ": "Lát cắt to, trắng ngà, khá tròn; quanh rìa có viền nâu nhạt.",
+    "Cát căn": "Miếng trắng ngà, dạng khối dài hoặc góc cạnh, bề mặt gồ ghề; khác dạng lát tròn của Bạch chỉ trong bộ ảnh này.",
+    "Bạch mao căn": "Các đoạn dài mảnh, màu vàng nâu nhạt, có vệt dọc; mẫu thô và dài hơn bó Ma hoàng.",
+    "Ma hoàng": "Nhiều đoạn thân nhỏ, mảnh, màu nâu xám trong túi; nhìn như một bó sợi ngắn.",
+    "Thăng ma": "Ảnh túi có các mảnh dài sẫm màu, ảnh đối chiếu thêm các mặt cắt lớn có vân. Xem ảnh có mũi tên chú thích.",
+    "Ô dược": "Dựa vào mũi tên “Ô dược” trong ảnh đối chiếu với Thăng ma; chưa có ảnh riêng.",
+    "Thổ phục linh": "Các miếng dày, nâu vàng, kích thước và hình dáng không đều.",
+    "Phụ tử": "Miếng củ màu nâu đen, hình dạng bất định, mặt ngoài nhăn.",
+    "Tri mẫu": "Miếng thân rễ nâu sẫm, hình dạng không đều, có các vùng sáng hơn ở mặt cắt.",
+    "Hoàng liên": "Cụm đoạn rễ/thân rễ nhỏ, nâu vàng sẫm, bề mặt nhiều nếp gồ ghề.",
+    "Long đởm thảo": "Nhiều rễ dài, mảnh, màu nâu vàng, đan rối thành búi.",
+    "Kinh giới": "Các đoạn cành dài, nhỏ, cùng lá và cụm hoa khô vụn.",
+    "Tía tô": "Lá khô cuộn, nâu tím, có nhiều đoạn cuống/cành lẫn trong mẫu.",
+    "Diệp hạ châu": "Nhiều cành mảnh phân nhánh, lá nhỏ sát cành trong túi mẫu.",
+    "Nhân trần": "Đoạn thân cành và lá khô màu nâu, hình dạng vụn không đều.",
+    "Cỏ mực": "Mẫu thân cành khô dài, nhiều nhánh và lá vụn, màu nâu xám.",
+    "Tang diệp": "Theo sơ đồ của Ngọc: phiến lá có mép răng cưa; gân nổi rõ, có cuống. Ảnh khô có lá nhăn.",
+    "Lá lốt": "Theo hình minh họa trong tài liệu: phiến dạng tim, mép nguyên, gân tỏa từ gốc.",
+    "Đạm trúc diệp": "Theo sơ đồ: lá dài hẹp, gân song song; ảnh mẫu khô gồm nhiều mảnh lá xanh xám.",
+    "Ngưu bàng tử": "Mẫu quả nhỏ thuôn dài; hình minh họa nhấn mạnh hình dạng thuôn.",
+    "Mạn kinh tử": "Quả nhỏ dạng gần tròn, màu xám/nâu, khác hình thuôn dài của Ngưu bàng tử.",
+    "Tiểu hồi": "Nhiều quả nhỏ thuôn dài, hẹp và có sọc dọc thấy được trong ảnh.",
+    "Xa tiền tử": "Theo hình minh họa: hạt nhỏ, bầu dục, màu sẫm.",
+    "Thảo quyết minh": "Theo hình minh họa: dạng hạt góc cạnh màu nâu.",
+    "Qua lâu nhân": "Theo hình minh họa: hạt lớn hơn, dẹt và bầu dục.",
+    "Ké đầu ngựa": "Theo hình minh họa: quả hình bầu dục, quanh thân có gai.",
+    "Thảo quả": "Quả to, dài, hình bầu dục, nâu sẫm; ảnh thấy bề mặt nhăn.",
+    "Sa nhân": "Mẫu nhiều quả và mảnh vỏ nhỏ hơn, nâu sẫm, bề mặt gồ ghề.",
+    "Liên kiều": "Mảnh quả mỏng, nâu vàng, nhiều mảnh chẻ mở theo chiều dài.",
+    "Chi tử": "Quả dạng bầu dục thuôn dài, màu nâu đỏ; có gờ chạy dọc.",
+    "Nhục quế": "Mẫu vỏ dày, nâu sẫm, dạng mảnh cong hoặc cuộn.",
+    "Địa cốt bì": "Các mảnh vỏ vàng nâu nhạt, cong, nhìn mỏng hơn mẫu Nhục quế cạnh đó.",
+    "Hoàng bá": "Miếng vỏ dài dẹt, màu vàng rõ ở mặt trong.",
+    "Đinh hương": "Nụ nhỏ nâu đen, dạng cuống với phần đầu nụ to hơn."
+  },
+  "photos": {
+    "Tang chi": [
+      1
+    ],
+    "Quế chi": [
+      3
+    ],
+    "Long đởm thảo": [
+      2
+    ],
+    "Mạn kinh tử": [
+      4
+    ],
+    "Phụ tử": [
+      5
+    ],
+    "Nhân trần": [
+      6
+    ],
+    "Sa nhân": [
+      7
+    ],
+    "Thảo quả": [
+      8
+    ],
+    "Ma hoàng": [
+      9
+    ],
+    "Thổ phục linh": [
+      10
+    ],
+    "Đinh hương": [
+      12
+    ],
+    "Hoàng liên": [
+      13
+    ],
+    "Thăng ma": [
+      14
+    ],
+    "Kinh giới": [
+      15
+    ],
+    "Tiểu hồi": [
+      16
+    ],
+    "Nhục quế": [
+      17
+    ],
+    "Liên kiều": [
+      18
+    ],
+    "Chi tử": [
+      20
+    ],
+    "Đạm trúc diệp": [
+      21
+    ],
+    "Tang diệp": [
+      23
+    ],
+    "Cát căn": [
+      24
+    ],
+    "Địa cốt bì": [
+      25
+    ],
+    "Hoàng bá": [
+      27
+    ],
+    "Tía tô": [
+      28
+    ],
+    "Bạch mao căn": [
+      31
+    ],
+    "Cỏ mực": [
+      32
+    ],
+    "Tri mẫu": [
+      33
+    ],
+    "Ngưu bàng tử": [
+      34
+    ],
+    "Bạch chỉ": [
+      35
+    ],
+    "Diệp hạ châu": [
+      36
+    ]
+  },
+  "tips": [
+    [
+      "Có chữ “Bạch”",
+      "Phế, Vị",
+      "Trừ — ghi chú chưa hoàn chỉnh trong bảng"
+    ],
+    [
+      "Có chữ “Tang” → “ang”",
+      "Can",
+      ""
+    ],
+    [
+      "Có chữ “Diệp”",
+      "Ngọt, hàn",
+      "Trừ — ghi chú chưa hoàn chỉnh trong bảng"
+    ],
+    [
+      "Cay đắng hay đi với ấm",
+      "Ngoại lệ: cay, đắng, hơi hàn — Mạn kinh tử",
+      ""
+    ],
+    [
+      "Cay, ngọt, hàn",
+      "Thăng ma",
+      ""
+    ],
+    [
+      "Tên các bạn thì ngọt",
+      "Quế chi, Trúc diệp, Kim ngân, Kim anh",
+      ""
+    ],
+    [
+      "Triệt ngược",
+      "Thảo quả",
+      ""
+    ],
+    [
+      "Phát tán phong hàn",
+      "Đều cay, ấm; quy kinh Phế (mẹo theo bảng)",
+      "Ma hoàng: đắng; Kinh giới: hơi đắng; Quế chi: ngọt"
+    ],
+    [
+      "Tuyên tán phong nhiệt",
+      "Quy kinh Phế",
+      "Trừ Cát căn: Tỳ, Vị"
+    ],
+    [
+      "Thanh Can minh mục",
+      "Tang diệp, Mạn kinh tử",
+      ""
+    ],
+    [
+      "Thấu chẩn, thanh nhiệt, giải độc",
+      "Ngưu bàng tử, Thuyền thoái",
+      ""
+    ]
+  ],
+  "source": {
+    "doc": "https://docs.google.com/document/d/12EXsEvtXadhRZ-JgA5ScRIx1lc9ewCs0J4oX1Rduzhs/edit",
+    "sheet": "https://docs.google.com/spreadsheets/d/1COL-uy-AOeduWrfpnESHtY5v4oHPj7tAu9fmrZlWerk/edit"
+  }
+}

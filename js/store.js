@@ -1,5 +1,5 @@
 const DB='ngoc-y-cac-v1';
-export const initial=()=>({records:[],hidden:[],folders:[{id:'notes-tcm',title:'Note YHCT',parent:null},{id:'notes-modern',title:'Note YHHĐ',parent:null}],notes:[],wards:[],favorites:[],collections:[{id:'default',title:'Yêu thích'}],history:[],customTree:[],settings:{theme:'light'},version:1});
+export const initial=()=>({records:[],hidden:[],folders:[{id:'notes-tcm',title:'Note YHCT',parent:null},{id:'notes-modern',title:'Note YHHĐ',parent:null}],notes:[],wards:[],favorites:[],collections:[{id:'default',title:'Yêu thích'}],history:[],markedQuestions:[],customTree:[],settings:{theme:'light'},version:1});
 let db;
 export async function open(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB,1);req.onupgradeneeded=()=>req.result.createObjectStore('local');req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error)})}
 export async function load(){await open();return new Promise((res,rej)=>{const r=db.transaction('local').objectStore('local').get('state');r.onsuccess=()=>res({...initial(),...(r.result||{})});r.onerror=()=>rej(r.error)})}
