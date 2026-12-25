@@ -1,8 +1,8 @@
-import {norm,esc,uid,labels,types,schemas,tree,flatten,combinedTree,findNode,contextOf,safeUrl,isImage,parseCSV,validateRecord,searchRecords,related} from './model.js';
-import {load,save as write,dataset,publicRecords,mergeRecords,download,initial} from './store.js';
-import {notesPage,bindNotes,wardsPage,bindWards,cleanHTML,imageData} from './personal.js';
-import {diseaseSections,diseaseDirectory,bindDisease,folderTree} from './clinical.js';
-import {studyPage,bindStudy,resetStudy} from './study.js';
+import {norm,esc,uid,labels,types,schemas,tree,flatten,combinedTree,findNode,contextOf,safeUrl,isImage,parseCSV,validateRecord,searchRecords,related} from './model.js?v=1.1.1';
+import {load,save as write,dataset,publicRecords,mergeRecords,download,initial} from './store.js?v=1.1.1';
+import {notesPage,bindNotes,wardsPage,bindWards,cleanHTML,imageData} from './personal.js?v=1.1.1';
+import {diseaseSections,diseaseDirectory,bindDisease,folderTree} from './clinical.js?v=1.1.1';
+import {studyPage,bindStudy,resetStudy} from './study.js?v=1.1.1';
 const $=s=>document.querySelector(s),app=$('#app'),modal=$('#modal');
 const nav=[['home','⌂','Trang chủ'],['node/tcm','✿','Y học cổ truyền'],['node/modern','✚','Y học hiện đại'],['node/disease','▤','Cẩm nang bệnh lý'],['ward','▧','Sổ tay đi buồng'],['study/flash','▣','Góc học tập'],['notes','▱','Sổ tay cá nhân'],['saved','♡','Nội dung đã lưu'],['ask','◌','Hỏi ChatGPT'],['settings','⚙','Quản trị & sao lưu']];
 let state=initial(),base=[],tax=[],allLoaded=false,renderEpoch=0,activeRoute='',query='',libraryQ='',diagnosisMode='learn',selectedStatus={},recordTab='main';

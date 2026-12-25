@@ -1,4 +1,4 @@
-import {esc,norm,labels,related,wardFields} from './model.js';
+import {esc,norm,labels,related,wardFields} from './model.js?v=1.1.1';
 const h=(k,v)=>'#'+k+(v?'/'+encodeURIComponent(v):'');
 const link=(n,p)=>'<a class="secondary" href="'+esc(p)+'">'+esc(n)+'</a>';
 export const diseaseSections=[

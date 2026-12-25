@@ -1,6 +1,6 @@
-import {esc,uid,norm,wardFields,safeUrl} from './model.js';
-import {wardReview} from './clinical.js';
-import {download} from './store.js';
+import {esc,uid,norm,wardFields,safeUrl} from './model.js?v=1.1.1';
+import {wardReview} from './clinical.js?v=1.1.1';
+import {download} from './store.js?v=1.1.1';
 let wardTab='modern',noteTimer;
 const $=s=>document.querySelector(s);
 const button=(id,text,cls='secondary')=>'<button type="button" class="'+cls+'" data-act="'+id+'">'+esc(text)+'</button>';
