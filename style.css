@@ -11,9 +11,7 @@
 .library-hero-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .library-cover-caption{text-align:center;display:grid;justify-items:center;gap:5px;color:#986576;padding:0 16px;max-width:100%}
 .library-cover-name{font:600 clamp(19px,2.3vw,27px)/1.25 Georgia,"Times New Roman",serif;letter-spacing:.02em}
-.library-cover-name span{font-size:.78em;font-weight:400;display:inline-block;margin-left:.35em}
-.library-cover-motto{font:400 clamp(14px,1.5vw,18px)/1.5 Georgia,"Times New Roman",serif}
+.library-cover-han{font:500 clamp(23px,3vw,34px)/1.25 "Songti SC","Noto Serif CJK TC","PMingLiU",serif;letter-spacing:.18em;padding-left:.18em}
+.library-cover-motto{margin-top:6px;font:italic 400 clamp(14px,1.5vw,18px)/1.5 Georgia,"Times New Roman",serif}
 .library-cover-motto span{font-size:.9em;margin-left:.35em;white-space:nowrap}
-.library-cover-slogan{font:italic 400 clamp(12px,1.35vw,16px)/1.5 Georgia,"Times New Roman",serif;margin-top:10px;padding-top:12px;position:relative}
-.library-cover-slogan::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:44px;height:1px;background:#c58c9d}
-@media(max-width:740px){.library-hero{border-radius:13px}.library-cover-art{max-width:100%}.library-cover-caption{gap:4px}.library-cover-slogan{margin-top:7px;padding-top:9px}}
+@media(max-width:740px){.library-hero{border-radius:13px}.library-cover-art{max-width:100%}.library-cover-caption{gap:5px}}
