@@ -1,4 +1,4 @@
-import {norm,esc,uid,labels,types,schemas,tree,flatten,combinedTree,findNode,contextOf,safeUrl,isImage,parseCSV,validateRecord,searchRecords,related} from './model.js?v=1.2.0';
+import {norm,esc,uid,labels,types,schemas,tree,flatten,combinedTree,findNode,contextOf,safeUrl,isImage,parseCSV,validateRecord,searchRecords,related} from './model.js?v=1.4.1';
 import {load,save as write,dataset,publicRecords,mergeRecords,download,initial} from './store.js?v=1.1.6';
 import {notesPage,bindNotes,wardsPage,bindWards,cleanHTML,imageData} from './personal.js?v=1.3.0';
 import {diseaseSections,diseaseDirectory,bindDisease,folderTree} from './clinical.js?v=1.1.1';
