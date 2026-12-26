@@ -109,3 +109,62 @@ footer span[lang]{display:inline;color:inherit;font-size:inherit;margin:0}
  .home-sections .tile{padding:14px}.home-sections .tile h3{font-size:15px}
  #toast{bottom:calc(80px + env(safe-area-inset-bottom))}
 }
+
+/* Ấn bản thư viện: ảnh editorial và bố cục thanh lịch. */
+#app[data-page=home],#app[data-page=library]{max-width:1040px;margin-inline:auto}
+#app[data-page=home]{padding-top:16px}
+.editorial-home{--editorial-red:#874f50;--editorial-border:#e7d8cd}
+:root[data-theme=dark] .editorial-home{--editorial-red:#efb5be;--editorial-border:var(--line)}
+.editorial-home .library-hero{border:0;background:transparent;box-shadow:none;border-radius:0;padding:0 0 8px}
+.editorial-home .library-cover-art{max-width:435px;aspect-ratio:1536/625}
+.editorial-home .library-cover-art img{mix-blend-mode:multiply}
+:root[data-theme=dark] .editorial-home .library-cover-art{border-radius:12px;background:#faf6f1}
+:root[data-theme=dark] .editorial-home .library-cover-art img{mix-blend-mode:normal}
+.editorial-home .library-cover-caption{gap:2px;color:var(--editorial-red)}
+.editorial-home .library-cover-han{font-size:20px;letter-spacing:.17em}
+.editorial-home .library-cover-name{font-size:clamp(23px,3vw,32px);line-height:1.2}
+.editorial-home .library-cover-motto{font-size:15px;margin:0;line-height:1.4}
+.cover-rule{width:52px;height:1px;background:var(--accent2);margin:7px auto 1px}
+.editorial-home .searchbar{margin:8px auto 20px;max-width:620px;gap:0;position:relative}
+.editorial-home .searchbar input{border-radius:30px;background:var(--paper);min-height:44px;padding-left:17px;padding-right:98px;font-size:14px}
+.editorial-home .searchbar button{position:absolute;right:4px;top:4px;bottom:4px;min-height:0;border-radius:23px;font-size:12px;padding:5px 14px;color:var(--accent);background:var(--pink);border:0}
+.library-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.library-feature{position:relative;isolation:isolate;min-width:0;display:flex;flex-direction:column;border:1px solid var(--line);overflow:hidden;background:var(--paper);border-radius:12px;transition:transform .18s,box-shadow .18s}
+.library-feature:hover{transform:translateY(-2px);box-shadow:0 6px 16px #98657620}
+.feature-picture{display:block;height:clamp(140px,17vw,205px);background-color:#e7d8cd;background-repeat:no-repeat;background-image:url('./assets/library-editorial.webp');background-size:auto 300%;background-position:center top}
+.feature-modern .feature-picture{background-position:center center}
+.feature-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 17px;font-family:var(--font-vi-serif,Georgia,serif);font-size:clamp(20px,2.15vw,26px);line-height:1.25;color:var(--ink);font-weight:600;background:var(--paper)}
+.feature-caption>span:last-child{font-family:system-ui,sans-serif;font-weight:400;color:var(--accent);font-size:25px}
+.feature-disease{grid-column:1/-1;flex-direction:row-reverse;min-height:100px}
+.feature-disease .feature-picture{width:61%;height:auto;min-height:116px;background-position:right bottom;background-size:100% 300%}
+.feature-disease .feature-caption{position:relative;flex:1;justify-content:flex-start;background:linear-gradient(90deg,var(--paper) 88%,transparent);margin-right:-40px;z-index:1;gap:16px}
+.study-heading{display:flex;gap:16px;align-items:center;margin:24px 0 12px;color:var(--editorial-red)}
+.study-heading h2{font-family:var(--font-vi-serif,Georgia,serif);font-size:21px;font-weight:500;margin:0;letter-spacing:0;white-space:nowrap}
+.study-heading>span{height:1px;flex:1;background:var(--line)}
+.learning-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.learning-shortcuts a{display:flex;align-items:center;justify-content:center;gap:9px;text-align:center;min-height:68px;padding:10px 8px;background:var(--paper);border:1px solid var(--line);border-radius:9px;font-size:13px;font-weight:550;color:var(--ink)}
+.learning-shortcuts a:hover{background:var(--pink)}
+.shortcut-icon{font-size:24px;line-height:1;color:var(--accent);flex:none}
+.home-utility{display:flex;justify-content:flex-end;gap:22px;padding:14px 0 0;font-size:12px;color:var(--muted)}
+.home-utility a:hover{text-decoration:underline}
+@media(max-width:740px){
+ #app[data-page=home]{padding-top:5px}
+ .editorial-home .library-cover-art{max-width:330px}
+ .editorial-home .library-cover-han{font-size:16px}
+ .editorial-home .library-cover-name{font-size:25px}
+ .editorial-home .library-cover-motto{font-size:13px}
+ .editorial-home .searchbar{margin:5px 0 12px}
+ .editorial-home .searchbar input{min-height:40px;font-size:12px}
+ .library-feature-grid{grid-template-columns:1fr;gap:10px}
+ .feature-picture{height:clamp(100px,27vw,150px);background-size:100% 300%}
+ .feature-caption{font-size:20px;padding:8px 13px}
+ .feature-disease{min-height:76px}
+ .feature-disease .feature-picture{min-height:83px;width:60%}
+ .feature-disease .feature-caption{font-size:18px;gap:8px;padding-right:5px}
+ .study-heading{margin:17px 0 9px;gap:9px}
+ .study-heading h2{font-size:18px}
+ .learning-shortcuts{gap:6px}
+ .learning-shortcuts a{flex-direction:column;gap:4px;font-size:10px;line-height:1.25;padding:8px 4px;min-height:65px}
+ .shortcut-icon{font-size:23px}
+ .home-utility{font-size:11px;justify-content:center}
+}
