@@ -15,3 +15,18 @@
 .library-cover-motto{margin-top:6px;font:italic 400 clamp(14px,1.5vw,18px)/1.5 Georgia,"Times New Roman",serif}
 .library-cover-motto span{font-size:.9em;margin-left:.35em;white-space:nowrap}
 @media(max-width:740px){.library-hero{border-radius:13px}.library-cover-art{max-width:100%}.library-cover-caption{gap:5px}}
+
+/* Ngoc Y Cac: Vietnamese and traditional Chinese fonts, hosted locally (SIL OFL). */
+@font-face{font-family:"Ngoc Viet Sans";src:url("./assets/fonts/viet-sans.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Ngoc Viet Sans";src:url("./assets/fonts/viet-sans-bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Ngoc Viet Serif";src:url("./assets/fonts/viet-serif.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Ngoc Viet Serif";src:url("./assets/fonts/viet-serif-italic.woff") format("woff");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Ngoc Han";src:url("./assets/fonts/han-serif.woff") format("woff");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+3400-4DBF,U+4E00-9FFF,U+F900-FAFF}
+:root{--font-vi:"Ngoc Viet Sans","Ngoc Han",system-ui,-apple-system,"Segoe UI",Arial,"Noto Serif CJK TC","Songti TC","Microsoft JhengHei",sans-serif;--font-han:"Ngoc Han","Noto Serif CJK TC","Songti TC","PMingLiU","Microsoft JhengHei",serif;--font-vi-serif:"Ngoc Viet Serif","Ngoc Han",Georgia,"Times New Roman","Noto Serif CJK TC","Songti TC",serif}
+body{font-family:var(--font-vi)}
+:lang(zh),.brandmark{font-family:var(--font-han);font-style:normal}
+.library-cover-han{font-family:var(--font-han);font-weight:400}
+.library-cover-name{font-family:var(--font-vi-serif);font-weight:400}
+.library-cover-motto{font-family:var(--font-vi-serif);font-weight:400}
+.hero h1,.hero .motto{font-family:var(--font-vi-serif)}
+footer span[lang]{display:inline;color:inherit;font-size:inherit;margin:0}
