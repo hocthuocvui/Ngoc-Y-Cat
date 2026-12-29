@@ -2,7 +2,7 @@ import {norm,esc,uid,labels,types,schemas,tree,flatten,combinedTree,findNode,con
 import {load,save as write,dataset,publicRecords,mergeRecords,download,initial} from './store.js?v=1.1.6';
 import {notesPage,bindNotes,wardsPage,bindWards,cleanHTML,imageData} from './personal.js?v=1.3.0';
 import {diseaseSections,diseaseDirectory,bindDisease,folderTree} from './clinical.js?v=1.1.1';
-import {studyPage,bindStudy,resetStudy} from './study.js?v=1.4.2';
+import {studyPage,bindStudy,resetStudy} from './study.js?v=1.4.4';
 const $=s=>document.querySelector(s),app=$('#app'),modal=$('#modal');
 const nav=[['home','☯','Trang chủ'],['library','▤','Thư viện'],['node/tcm','✿','Y học cổ truyền'],['node/modern','✚','Y học hiện đại'],['node/disease','▤','Cẩm nang bệnh lý'],['ward','▧','Sổ tay đi buồng'],['study','▣','Góc học tập'],['notes','▱','Sổ tay cá nhân'],['saved','♡','Nội dung đã lưu'],['ask','◌','Hỏi ChatGPT'],['settings','⚙','Quản trị & sao lưu']];
 let state=initial(),base=[],tax=[],allLoaded=false,renderEpoch=0,activeRoute='',query='',libraryQ='',diagnosisMode='learn',selectedStatus={},recordTab='main';
@@ -56,7 +56,8 @@ function nodePage(id){
 
  return body;
 }
-function reviewHome(){return crumb('tcm-review')+title('Ôn tập thuốc YHCT')+'<div class="grid">'+[['Flashcard','#review/flash/herb','Ôn tên vị thuốc qua hình ảnh và kiến thức','▣'],['Chạy trạm','#review/station/herb','Chọn nhiều nhóm, đặt thời gian từng trạm','◷'],['So sánh dược liệu','#review/compare','Đối chiếu hình dạng và bộ phận dùng','▤'],['Sổ tay ca lâm sàng','#notes/notes-cases','Ghi chú cá nhân theo trang và thư mục','▱']].map(([t,p,d,i])=>tile(t,p,d,i)).join('')+'</div>';}
+function flashHome(){return crumb('tcm-review')+title('Flashcard')+'<div class="grid two">'+[['Flashcard theo nhóm','#review/flash/herb','Chọn nhóm và phân nhóm thuốc YHCT','▣'],['Flashcard theo so sánh','#review/flash/compare','Luyện nhận diện những dược liệu dễ nhầm theo nhóm so sánh','▤']].map(([t,p,d,i])=>tile(t,p,d,i)).join('')+'</div>';}
+function reviewHome(){return crumb('tcm-review')+title('Ôn tập thuốc YHCT')+'<div class="grid">'+[['Flashcard','#review/flash','Ôn theo nhóm thuốc hoặc nhóm so sánh','▣'],['Chạy trạm','#review/station/herb','Chọn nhiều nhóm, đặt thời gian từng trạm','◷'],['So sánh dược liệu','#review/compare','Đối chiếu hình dạng và bộ phận dùng','▤'],['Sổ tay ca lâm sàng','#notes/notes-cases','Ghi chú cá nhân theo trang và thư mục','▱']].map(([t,p,d,i])=>tile(t,p,d,i)).join('')+'</div>';}
 function mainLabel(k){return tax.find(c=>c[0]===k)?.[1]||'Chưa phân nhóm'}
 function subLabel(m,s){return tax.find(c=>c[0]===m)?.[4]?.find(a=>a[0]===s)?.[1]||'Chưa phân nhóm nhỏ'}
 function herbLibrary(kind,parts){
@@ -139,7 +140,7 @@ function bindSettings(){
  $('#import-record')?.addEventListener('change',async e=>{try{const f=e.target.files[0];if(!f)return;let raw=await f.text(),a=f.name.endsWith('.csv')?parseCSV(raw).map(x=>({...x,id:x.id||uid(x.type||'lesson'),fields:JSON.parse(x.fields||'{}'),status:'draft'})):JSON.parse(raw);if(!Array.isArray(a)||!a.every(validateRecord))throw Error('File phải là mảng hồ sơ hợp lệ');if(!confirm('Nhập '+a.length+' hồ sơ vào bản chỉnh sửa cục bộ?'))return;for(const r of a){state.records=state.records.filter(x=>x.id!==r.id);state.records.push({...r,status:'draft'})}await save();render();toast('Đã nhập bản nháp')}catch(e){toast('Không nhập được: '+e.message)}});
  $('#restore')?.addEventListener('change',async e=>{try{const f=e.target.files[0];if(!f)return;const a=JSON.parse(await f.text());if(a.format!=='ngoc-y-cac-backup'||!a.state||!Object.keys(initial()).filter(k=>Array.isArray(initial()[k])&&k!=='markedQuestions').every(k=>Array.isArray(a.state[k]))||!a.state.records.every(validateRecord))throw Error('Tệp sao lưu không đúng định dạng');if(!confirm('Khôi phục sẽ thay thế dữ liệu cá nhân hiện tại. Tiếp tục?'))return;state={...initial(),...a.state};await save();applyTheme();render();toast('Đã khôi phục')}catch(e){toast(e.message)}});
 }
-function bindCommon(kind,id){
+function bindCommon(kind,id,studyCtx){
  $('#search-form')?.addEventListener('submit',e=>{e.preventDefault();const q=new FormData(e.target).get('q').trim();if(q)location.hash=hash('search',q)});
  document.querySelectorAll('[data-action]').forEach(b=>b.onclick=e=>{e.preventDefault();action(b.dataset.action,id)});
  document.querySelectorAll('[data-record-tab]').forEach(b=>b.onclick=()=>{recordTab=b.dataset.recordTab;render()});
@@ -152,7 +153,7 @@ function bindCommon(kind,id){
  if($('#point-region')){$('#point-region').onchange=pointFilter;$('#point-meridian').onchange=pointFilter;document.querySelectorAll('[data-region]').forEach(b=>b.onclick=()=>{$('#point-region').value=b.dataset.region;pointFilter()})}
  if(kind==='notes'||kind==='node'&&['note-tcm','note-modern'].includes(id))bindNotes(ctx(),kind==='node'?(id==='note-tcm'?'notes-tcm':'notes-modern'):id);
  if(kind==='ward')bindWards(ctx(),id);
- if(kind==='study'||kind==='review'&&id&&id!=='compare'&&!id.startsWith('compare/'))bindStudy(ctx());
+ if(kind==='study'||kind==='review'&&id&&id!=='flash'&&id!=='compare'&&!id.startsWith('compare/'))bindStudy(studyCtx||ctx());
  if(kind==='edit')bindEdit(id);
  if(kind==='settings')bindSettings();
  if(kind==='node'&&id==='disease')bindDisease(records());
@@ -163,13 +164,14 @@ async function render(){
  const isReviewCompare=kind==='review'&&parts[0]==='compare';
  if(kind==='study'&&['flash','recognize','quiz','essay','progress'].includes(parts[0])){location.replace(parts[0]==='flash'?'#review/flash/herb'+(parts[1]==='herb'&&parts.length>2?'/'+parts.slice(2).map(encodeURIComponent).join('/'):''):'#study');return}
  if(!state.folders.some(f=>f.id==='notes-cases')&&(kind==='notes'||kind==='review'||kind==='home'||kind==='node'))state.folders.push({id:'notes-cases',title:'Sổ tay ca lâm sàng',parent:null});
- if(r!==activeRoute){if(isReviewCompare||!r.startsWith('study/')&&!r.startsWith('review/'))resetStudy();recordTab='main';libraryQ='';activeRoute=r;window.scrollTo(0,0)}
+ if(r!==activeRoute){if(isReviewCompare||r==='review/flash'||!r.startsWith('study/')&&!r.startsWith('review/'))resetStudy();recordTab='main';libraryQ='';activeRoute=r;window.scrollTo(0,0)}
  navRender(r);$('#crumb').textContent=isReviewCompare?'So sánh dược liệu':kind==='review'?'Ôn tập':kind==='study'?'Góc học tập':kind==='materia'||kind==='herbs'?'Kho dược liệu':nav.find(([p])=>p===r)?.[2]||pathOf(id).at(-1)?.title||'Ngọc Y Các';$('#sidebar').classList.remove('open');
  try{if(['ward','notes'].includes(kind)&&!allLoaded)try{await ensureData()}catch{};if(!['home','library','ward','notes','ask'].includes(kind)){if(!allLoaded)app.innerHTML='<p class="muted">Đang tải kho kiến thức…</p>';await ensureData()}
  if(epoch!==renderEpoch)return;
- let html;
- switch(kind){case 'home':html=home();break;case 'library':html=libraryPage();break;case 'node':html=nodePage(id);break;case 'herbs':case 'materia':html=herbLibrary('materia',parts);break;case 'formulas':html=formulaLibrary(parts);break;case 'record':html=recordPage(id);break;case 'search':query=id;html=searchPage();break;case 'study':html=studyPage(ctx(),id||'case','general');break;case 'review':html=isReviewCompare?await comparePage(parts.slice(1).join('/')):id?studyPage(ctx(),id,'review'):reviewHome();break;case 'notes':html=notesPage(ctx(),id);break;case 'ward':html=wardsPage(ctx(),id);break;case 'saved':html=savedPage();break;case 'ask':html=askPage();break;case 'settings':html=settingsPage();break;case 'edit':html=editPage(id);break;case 'mnemonics':html=await mnemonicPage();break;default:html=empty('Không tìm thấy trang')}
- if(epoch!==renderEpoch)return;app.dataset.page=isReviewCompare?'compare':kind;app.innerHTML=html;bindCommon(kind,id);
+ let html,studyCtx;
+ if(kind==='review'&&id==='flash/compare'){studyCtx={...ctx(),comparisons:await dataset('comparisons')};if(epoch!==renderEpoch)return;}
+ switch(kind){case 'home':html=home();break;case 'library':html=libraryPage();break;case 'node':html=nodePage(id);break;case 'herbs':case 'materia':html=herbLibrary('materia',parts);break;case 'formulas':html=formulaLibrary(parts);break;case 'record':html=recordPage(id);break;case 'search':query=id;html=searchPage();break;case 'study':html=studyPage(ctx(),id||'case','general');break;case 'review':html=isReviewCompare?await comparePage(parts.slice(1).join('/')):id==='flash'?flashHome():id?studyPage(studyCtx||ctx(),id,'review'):reviewHome();break;case 'notes':html=notesPage(ctx(),id);break;case 'ward':html=wardsPage(ctx(),id);break;case 'saved':html=savedPage();break;case 'ask':html=askPage();break;case 'settings':html=settingsPage();break;case 'edit':html=editPage(id);break;case 'mnemonics':html=await mnemonicPage();break;default:html=empty('Không tìm thấy trang')}
+ if(epoch!==renderEpoch)return;app.dataset.page=isReviewCompare?'compare':kind;app.innerHTML=html;bindCommon(kind,id,studyCtx);
  }catch(e){console.error(e);if(epoch===renderEpoch)app.innerHTML=empty('Không mở được nội dung',e.message+' · Hãy thử tải lại khi có mạng.')}
 }
 async function init(){try{state=await load();applyTheme();$('#theme').onclick=()=>action('theme','');$('#menu').onclick=()=>$('#sidebar').classList.toggle('open');$('#back').onclick=()=>history.length>1?history.back():location.hash='#home';document.addEventListener('click',e=>{document.querySelectorAll('.action-menu[open]').forEach(d=>{if(!d.contains(e.target)||e.target.closest('.action-menu-items a,.action-menu-items button'))d.open=false});if(!e.target.closest('#sidebar,#mobile-more,#menu'))$('#sidebar').classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.action-menu[open]').forEach(d=>d.open=false);$('#sidebar').classList.remove('open')}});window.addEventListener('hashchange',render);await render();setInterval(async()=>{if(document.hidden||!allLoaded)return;try{await ensureData();if(/^(herbs|materia|record|search)(\/|$)/.test(route())&&!document.querySelector('dialog[open]'))render()}catch(e){console.warn(e)}},3600000);if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(console.warn)}catch(e){app.innerHTML=empty('Không mở được bộ nhớ cục bộ','Hãy bật IndexedDB hoặc dùng trình duyệt thông thường. '+e.message)}}
