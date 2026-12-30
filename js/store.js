@@ -38,11 +38,12 @@ export function mergeSharedHerbs(input,feed,tax){
   if(!r){let id='herb:drive-'+key.replace(/ /g,'-');let i=2;while(list.some(x=>x.id===id))id='herb:drive-'+key.replace(/ /g,'-')+'-'+i++;r={id,type:'herb',title:name,paths:sharedPaths(row.group,tax),aliases:[],fields:{},images:[],status:'review'};list.push(r)}
   const imgs=Array.isArray(row.images)?row.images.map(sharedImage).filter(Boolean):[];
   r.images=[...new Set([...imgs,...r.images])];
+  if(Array.isArray(row.namImages))r.namImages=[...new Set([...(r.namImages||[]),...row.namImages.map(sharedImage).filter(src=>src&&r.images.includes(src))])];
   for(const f of sharedFields)if(typeof row[f]==='string'&&row[f].trim()&&!String(r.fields[f]||'').trim())r.fields[f]=row[f].trim();
   if(typeof row.source==='string'&&row.source.trim())r.source=joinSource(r.source,'Ghi chú / ảnh học tập Drive: '+row.source.trim());
  }
  return list;
 }
 export async function publicRecords(){const [h,f,x,t,d]=await Promise.all([dataset('herbs'),dataset('formulas'),dataset('public-extra'),dataset('taxonomy'),sharedHerbs()]);return [...new Map([...mergeSharedHerbs(h,d,t),...f,...x].map(r=>[r.id,r])).values()]}
-export function mergeRecords(base,state){const map=new Map(base.map(r=>[r.id,r]));for(const local of state.records){const remote=map.get(local.id);const shared=(remote?.images||[]).filter(isSharedImage);map.set(local.id,local.type==='herb'&&shared.length?{...local,images:[...new Set([...(local.images||[]),...shared])]}:local)}return [...map.values()].filter(r=>!state.hidden.includes(r.id))}
+export function mergeRecords(base,state){const map=new Map(base.map(r=>[r.id,r]));for(const local of state.records){const remote=map.get(local.id);const shared=(remote?.images||[]).filter(isSharedImage);map.set(local.id,local.type==='herb'&&shared.length?{...local,images:[...new Set([...(local.images||[]),...shared])],namImages:[...new Set([...(local.namImages||[]),...(remote?.namImages||[])])]}:local)}return [...map.values()].filter(r=>!state.hidden.includes(r.id))}
 export function download(name,value,mime='application/json'){const blob=new Blob([typeof value==='string'?value:JSON.stringify(value,null,2)],{type:mime});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)}
