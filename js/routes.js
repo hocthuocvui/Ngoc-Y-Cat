@@ -11,7 +11,7 @@ export const paths=Object.freeze({
  'node/modern-disease-4':'yhhd/chuyen-khoa/nhi','node/peds-diarrhea':'yhhd/chuyen-khoa/nhi/tieu-chay-cap',
  'node/peds-malnutrition':'yhhd/chuyen-khoa/nhi/suy-dinh-duong','node/peds-pneumonia':'yhhd/chuyen-khoa/nhi/viem-phoi',
  'node/peds-nutrition':'yhhd/chuyen-khoa/nhi/nhu-cau-dinh-duong','node/peds-development':'yhhd/chuyen-khoa/nhi/phat-trien',
- 'node/peds-vaccination':'yhhd/chuyen-khoa/nhi/tiem-chung',
+ 'node/peds-vaccination':'yhhd/chuyen-khoa/nhi/tiem-chung','node/peds-fever':'yhhd/chuyen-khoa/nhi/sot','node/peds-imci':'yhhd/chuyen-khoa/nhi/imci',
  'node/modern-skills':'yhhd/ky-nang','node/modern-tests':'yhhd/can-lam-sang',
  'node/modern-treatment':'yhhd/dieu-tri','node/disease':'cam-nang-benh-ly',
  study:'on-tap',notes:'so-tay',ward:'di-buong',saved:'da-luu',settings:'cai-dat',ask:'hoi-chatgpt'
@@ -33,3 +33,4 @@ export function rewriteLinks(root=document){
   const r=decodeHash(a.getAttribute('href'));if(validRoute(r))a.href=pageURL(r);
  }
 }
+

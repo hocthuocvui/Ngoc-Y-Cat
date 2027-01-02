@@ -1,10 +1,12 @@
-import {norm,esc,uid,labels,types,schemas,tree,flatten,combinedTree,findNode,contextOf,safeUrl,isImage,parseCSV,validateRecord,searchRecords,related} from './model.js?v=1.5.0';
+import {norm,esc,uid,labels,types,schemas,tree,flatten,combinedTree,findNode,contextOf,safeUrl,isImage,parseCSV,validateRecord,searchRecords,related} from './model.js?v=1.6.0';
 import {load,save as write,dataset,publicRecords,mergeRecords,download,initial} from './store.js?v=1.5.0';
-import {pageURL,readRoute,decodeHash,validRoute,rewriteLinks} from './routes.js?v=1.5.0';
-let personal,clinical,study;
+import {pageURL,readRoute,decodeHash,validRoute,rewriteLinks} from './routes.js?v=1.6.0';
+let personal,clinical,study,pedsModule,peds;
+const isPeds=id=>id==='modern-disease-4'||id.startsWith('peds-');
 let notesPage,bindNotes,wardsPage,bindWards,imageData,diseaseSections,diseaseDirectory,bindDisease,studyPage,bindStudy;
 async function pageModules(kind,id){
  const todo=[];
+ if(kind==='node'&&isPeds(id))todo.push(pedsModule??=import('./pediatrics.js?v=1.6.0').then(m=>{peds=m}));
  if(['notes','ward','edit'].includes(kind)||kind==='node'&&['note-tcm','note-modern'].includes(id))todo.push(personal??=import('./personal.js?v=1.5.0').then(m=>{({notesPage,bindNotes,wardsPage,bindWards,imageData}=m)}));
  if(kind==='record'||kind==='node'&&id==='disease')todo.push(clinical??=import('./clinical.js?v=1.5.0').then(m=>{({diseaseSections,diseaseDirectory,bindDisease}=m)}));
  if(kind==='study'||kind==='review'&&id&&id!=='flash'&&id!=='compare'&&!id.startsWith('compare/'))todo.push(study??=import('./study.js?v=1.5.0').then(m=>{({studyPage,bindStudy}=m)}));
@@ -183,8 +185,8 @@ async function render(){
  if(epoch!==renderEpoch)return;
  let html,studyCtx;
  if(kind==='review'&&id==='flash/compare'){studyCtx={...ctx(),comparisons:await dataset('comparisons')};if(epoch!==renderEpoch)return;}
- switch(kind){case 'home':html=home();break;case 'library':html=libraryPage();break;case 'node':html=nodePage(id);break;case 'herbs':case 'materia':html=herbLibrary('materia',parts);break;case 'formulas':html=formulaLibrary(parts);break;case 'record':html=recordPage(id);break;case 'search':query=id;html=searchPage();break;case 'study':html=studyPage(ctx(),id||'case','general');break;case 'review':html=isReviewCompare?await comparePage(parts.slice(1).join('/')):id==='flash'?flashHome():id?studyPage(studyCtx||ctx(),id,'review'):reviewHome();break;case 'notes':html=notesPage(ctx(),id);break;case 'ward':html=wardsPage(ctx(),id);break;case 'saved':html=savedPage();break;case 'ask':html=askPage();break;case 'settings':html=settingsPage();break;case 'edit':html=editPage(id);break;case 'mnemonics':html=await mnemonicPage();break;default:html=empty('Không tìm thấy trang')}
- if(epoch!==renderEpoch)return;app.dataset.page=isReviewCompare?'compare':kind;app.innerHTML=html;bindCommon(kind,id,studyCtx);rewriteLinks();document.title=(app.querySelector('h1')?.textContent||'Ngọc Y Các')+' · Ngọc Y Các';
+ switch(kind){case 'home':html=home();break;case 'library':html=libraryPage();break;case 'node':html=isPeds(id)&&peds.isSupported(id)?await peds.page(id,{breadcrumb:crumb(id),records:records().filter(r=>r.node===id).map(rowRecord).join(''),editLink:hash('edit','new:lesson:'+id)}):nodePage(id);break;case 'herbs':case 'materia':html=herbLibrary('materia',parts);break;case 'formulas':html=formulaLibrary(parts);break;case 'record':html=recordPage(id);break;case 'search':query=id;html=searchPage();break;case 'study':html=studyPage(ctx(),id||'case','general');break;case 'review':html=isReviewCompare?await comparePage(parts.slice(1).join('/')):id==='flash'?flashHome():id?studyPage(studyCtx||ctx(),id,'review'):reviewHome();break;case 'notes':html=notesPage(ctx(),id);break;case 'ward':html=wardsPage(ctx(),id);break;case 'saved':html=savedPage();break;case 'ask':html=askPage();break;case 'settings':html=settingsPage();break;case 'edit':html=editPage(id);break;case 'mnemonics':html=await mnemonicPage();break;default:html=empty('Không tìm thấy trang')}
+ if(epoch!==renderEpoch)return;app.dataset.page=isReviewCompare?'compare':kind;app.innerHTML=html;bindCommon(kind,id,studyCtx);if(kind==='node'&&isPeds(id))peds?.bind();rewriteLinks();document.title=(app.querySelector('h1')?.textContent||'Ngọc Y Các')+' · Ngọc Y Các';
  }catch(e){console.error(e);if(epoch===renderEpoch)app.innerHTML=empty('Không mở được nội dung',e.message+' · Hãy thử tải lại khi có mạng.')}
 }
 async function init(){try{const old=decodeHash(location.hash);if(validRoute(old)){location.replace(pageURL(old));return}state=await load();applyTheme();$('#theme').onclick=()=>action('theme','');$('#menu').onclick=()=>$('#sidebar').classList.toggle('open');$('#back').onclick=()=>history.length>1?history.back():location.assign(pageURL('home'));document.addEventListener('click',e=>{document.querySelectorAll('.action-menu[open]').forEach(d=>{if(!d.contains(e.target)||e.target.closest('.action-menu-items a,.action-menu-items button'))d.open=false});if(!e.target.closest('#sidebar,#mobile-more,#menu'))$('#sidebar').classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.action-menu[open]').forEach(d=>d.open=false);$('#sidebar').classList.remove('open')}});window.addEventListener('hashchange',()=>{const r=decodeHash(location.hash);if(validRoute(r))location.replace(pageURL(r));else render()});
@@ -192,4 +194,5 @@ async function init(){try{const old=decodeHash(location.hash);if(validRoute(old)
  new MutationObserver(()=>rewriteLinks()).observe(document.body,{childList:true,subtree:true});
  rewriteLinks();await render();setInterval(async()=>{if(document.hidden||!allLoaded)return;try{await ensureData();if(/^(herbs|materia|record|search)(\/|$)/.test(route())&&!document.querySelector('dialog[open]'))render()}catch(e){console.warn(e)}},3600000);if('serviceWorker'in navigator)navigator.serviceWorker.register(new URL('sw.js',document.baseURI)).catch(console.warn)}catch(e){app.innerHTML=empty('Không mở được bộ nhớ cục bộ','Hãy bật IndexedDB hoặc dùng trình duyệt thông thường. '+e.message)}}
 init();
+
 

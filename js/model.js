@@ -43,7 +43,7 @@ const byId=(id,nodes=tree)=>{for(const n of nodes){if(n.id===id)return n;const a
 const pediatrics=byId('modern-disease-4');
 pediatrics.children=[
  node('peds-diarrhea','Tiêu chảy cấp'),node('peds-malnutrition','Suy dinh dưỡng'),
- node('peds-pneumonia','Viêm phổi trẻ em'),node('peds-nutrition','Nhu cầu dinh dưỡng và ăn dặm'),
+ node('peds-pneumonia','Viêm phổi trẻ em'),node('peds-imci','IMCI – Xử trí lồng ghép trẻ bệnh'),node('peds-fever','Sốt ở trẻ em'),node('peds-nutrition','Nhu cầu dinh dưỡng và ăn dặm'),
  node('peds-development','Phát triển tâm thần vận động'),node('peds-vaccination','Tiêm chủng')
 ];
 const branch=(id,prefix,titles,type='symptom')=>{const n=byId(id);if(n)n.children=list(prefix,titles,type)};
@@ -82,4 +82,5 @@ export function searchable(r){return norm([r.title,...(r.aliases||[]),r.type,lab
 export function searchRecords(records,q){const tokens=norm(q).split(' ').filter(Boolean);if(!tokens.length)return [];const direct=records.filter(r=>tokens.every(t=>searchable(r).includes(t))).sort((a,b)=>Number(norm(b.title).includes(norm(q)))-Number(norm(a.title).includes(norm(q))));const ids=new Set(direct.map(r=>r.id));const linked=direct.flatMap(r=>related(records,r)).filter(r=>!ids.has(r.id));return [...direct,...new Map(linked.map(r=>[r.id,r])).values()]}
 export function related(records,r){const links=new Set([...(r.links||[]),...(r.ingredients||[]).map(i=>i.ref)]);return records.filter(x=>x.id!==r.id&&(links.has(x.id)||(x.links||[]).includes(r.id)||(x.ingredients||[]).some(i=>i.ref===r.id)))}
 export const wardFields={modern:['Lý do vào viện','Bệnh sử','SOCRATES','ICE','Triệu chứng kèm theo','Tiền sử','Thuốc đang dùng và dị ứng','Khám tổng quát','Dấu hiệu sinh tồn','Khám tim','Khám phổi','Khám bụng','Khám thần kinh','Khám cơ xương khớp','Khám cơ quan khác','Cận lâm sàng','Tóm tắt','Chẩn đoán sơ bộ','Chẩn đoán phân biệt','Đề nghị cận lâm sàng','Hướng xử trí'],tcm:['Vọng chẩn','Văn chẩn','Vấn chẩn','Thiết chẩn','Khám kinh lạc','Ghi chú tự do','Bệnh danh','Bát cương','Bệnh nguyên','Bệnh vị','Bệnh tính','Bệnh cơ','Hội chứng chính / kiêm','Pháp trị']};
+
 
