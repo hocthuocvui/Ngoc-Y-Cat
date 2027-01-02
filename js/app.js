@@ -1,7 +1,7 @@
 import {norm,esc,uid,labels,types,schemas,tree,flatten,combinedTree,findNode,contextOf,safeUrl,isImage,parseCSV,validateRecord,searchRecords,related} from './model.js?v=1.6.0';
 import {load,save as write,dataset,publicRecords,mergeRecords,download,initial} from './store.js?v=1.5.0';
 import {pageURL,readRoute,decodeHash,validRoute,rewriteLinks} from './routes.js?v=1.6.0';
-let personal,clinical,study,pedsModule,peds;
+let personal,clinical,study,pedsModule,peds,resourcesModule,resources;
 const isPeds=id=>id==='modern-disease-4'||id.startsWith('peds-');
 let notesPage,bindNotes,wardsPage,bindWards,imageData,diseaseSections,diseaseDirectory,bindDisease,studyPage,bindStudy;
 async function pageModules(kind,id){
@@ -9,7 +9,8 @@ async function pageModules(kind,id){
  if(kind==='node'&&isPeds(id))todo.push(pedsModule??=import('./pediatrics.js?v=1.6.0').then(m=>{peds=m}));
  if(['notes','ward','edit'].includes(kind)||kind==='node'&&['note-tcm','note-modern'].includes(id))todo.push(personal??=import('./personal.js?v=1.5.0').then(m=>{({notesPage,bindNotes,wardsPage,bindWards,imageData}=m)}));
  if(kind==='record'||kind==='node'&&id==='disease')todo.push(clinical??=import('./clinical.js?v=1.5.0').then(m=>{({diseaseSections,diseaseDirectory,bindDisease}=m)}));
- if(kind==='study'||kind==='review'&&id&&id!=='flash'&&id!=='compare'&&!id.startsWith('compare/'))todo.push(study??=import('./study.js?v=1.5.0').then(m=>{({studyPage,bindStudy}=m)}));
+ if(kind==='study'&&id==='resources')todo.push(resourcesModule??=import('./study-resources.js?v=1.6.1').then(m=>{resources=m}));
+ if(kind==='study'&&id!=='resources'||kind==='review'&&id&&id!=='flash'&&id!=='compare'&&!id.startsWith('compare/'))todo.push(study??=import('./study.js?v=1.5.0').then(m=>{({studyPage,bindStudy}=m)}));
  await Promise.all(todo);
 }
 
@@ -164,7 +165,8 @@ function bindCommon(kind,id,studyCtx){
  if($('#point-region')){$('#point-region').onchange=pointFilter;$('#point-meridian').onchange=pointFilter;document.querySelectorAll('[data-region]').forEach(b=>b.onclick=()=>{$('#point-region').value=b.dataset.region;pointFilter()})}
  if(kind==='notes'||kind==='node'&&['note-tcm','note-modern'].includes(id))bindNotes(ctx(),kind==='node'?(id==='note-tcm'?'notes-tcm':'notes-modern'):id);
  if(kind==='ward')bindWards(ctx(),id);
- if(kind==='study'||kind==='review'&&id&&id!=='flash'&&id!=='compare'&&!id.startsWith('compare/'))bindStudy(studyCtx||ctx());
+ if(kind==='study'&&id==='resources')resources?.bind();
+ if(kind==='study'&&id!=='resources'||kind==='review'&&id&&id!=='flash'&&id!=='compare'&&!id.startsWith('compare/'))bindStudy(studyCtx||ctx());
  if(kind==='edit')bindEdit(id);
  if(kind==='settings')bindSettings();
  if(kind==='node'&&id==='disease')bindDisease(records());
@@ -179,13 +181,13 @@ async function render(){
  navRender(r);$('#crumb').textContent=isReviewCompare?'So sánh dược liệu':kind==='review'?'Ôn tập':kind==='study'?'Góc học tập':kind==='materia'||kind==='herbs'?'Kho dược liệu':nav.find(([p])=>p===r)?.[2]||pathOf(id).at(-1)?.title||'Ngọc Y Các';$('#sidebar').classList.remove('open');
  try{
  const onlyLight=kind==='node'&&!['herbs','materia','formulas','note-tcm','note-modern'].includes(id)||kind==='review'&&(!id||id==='flash');
- const noData=['home','library','ask'].includes(kind);
+ const noData=['home','library','ask'].includes(kind)||kind==='study'&&id==='resources';
  const dataTask=noData?Promise.resolve():onlyLight?ensureLight():ensureData();
  await Promise.all([pageModules(kind,id),['ward','notes'].includes(kind)?dataTask.catch(()=>{}):dataTask]);
  if(epoch!==renderEpoch)return;
  let html,studyCtx;
  if(kind==='review'&&id==='flash/compare'){studyCtx={...ctx(),comparisons:await dataset('comparisons')};if(epoch!==renderEpoch)return;}
- switch(kind){case 'home':html=home();break;case 'library':html=libraryPage();break;case 'node':html=isPeds(id)&&peds.isSupported(id)?await peds.page(id,{breadcrumb:crumb(id),records:records().filter(r=>r.node===id).map(rowRecord).join(''),editLink:hash('edit','new:lesson:'+id)}):nodePage(id);break;case 'herbs':case 'materia':html=herbLibrary('materia',parts);break;case 'formulas':html=formulaLibrary(parts);break;case 'record':html=recordPage(id);break;case 'search':query=id;html=searchPage();break;case 'study':html=studyPage(ctx(),id||'case','general');break;case 'review':html=isReviewCompare?await comparePage(parts.slice(1).join('/')):id==='flash'?flashHome():id?studyPage(studyCtx||ctx(),id,'review'):reviewHome();break;case 'notes':html=notesPage(ctx(),id);break;case 'ward':html=wardsPage(ctx(),id);break;case 'saved':html=savedPage();break;case 'ask':html=askPage();break;case 'settings':html=settingsPage();break;case 'edit':html=editPage(id);break;case 'mnemonics':html=await mnemonicPage();break;default:html=empty('Không tìm thấy trang')}
+ switch(kind){case 'home':html=home();break;case 'library':html=libraryPage();break;case 'node':html=isPeds(id)&&peds.isSupported(id)?await peds.page(id,{breadcrumb:crumb(id),records:records().filter(r=>r.node===id).map(rowRecord).join(''),editLink:hash('edit','new:lesson:'+id)}):nodePage(id);break;case 'herbs':case 'materia':html=herbLibrary('materia',parts);break;case 'formulas':html=formulaLibrary(parts);break;case 'record':html=recordPage(id);break;case 'search':query=id;html=searchPage();break;case 'study':html=id==='resources'?resources.page():('<div class="panel" style="margin-bottom:1rem"><a class="folder" href="'+esc(new URL('on-tap/nguon-hoc/',document.baseURI).href)+'"><span class="tile-icon">▤</span><div class="grow"><h3>Kiến thức học tập · Nguồn chọn lọc</h3><p>Bản đồ Kinh–Huyệt, Phương thang, Dược liệu và đọc ứng dụng lâm sàng.</p></div><span class="arrow">›</span></a></div>')+studyPage(ctx(),id||'case','general');break;case 'review':html=isReviewCompare?await comparePage(parts.slice(1).join('/')):id==='flash'?flashHome():id?studyPage(studyCtx||ctx(),id,'review'):reviewHome();break;case 'notes':html=notesPage(ctx(),id);break;case 'ward':html=wardsPage(ctx(),id);break;case 'saved':html=savedPage();break;case 'ask':html=askPage();break;case 'settings':html=settingsPage();break;case 'edit':html=editPage(id);break;case 'mnemonics':html=await mnemonicPage();break;default:html=empty('Không tìm thấy trang')}
  if(epoch!==renderEpoch)return;app.dataset.page=isReviewCompare?'compare':kind;app.innerHTML=html;bindCommon(kind,id,studyCtx);if(kind==='node'&&isPeds(id))peds?.bind();rewriteLinks();document.title=(app.querySelector('h1')?.textContent||'Ngọc Y Các')+' · Ngọc Y Các';
  }catch(e){console.error(e);if(epoch===renderEpoch)app.innerHTML=empty('Không mở được nội dung',e.message+' · Hãy thử tải lại khi có mạng.')}
 }
