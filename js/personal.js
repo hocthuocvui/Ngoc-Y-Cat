@@ -1,6 +1,6 @@
-import {esc,uid,norm,wardFields,safeUrl} from './model.js?v=1.2.0';
-import {wardReview} from './clinical.js?v=1.1.1';
-import {download} from './store.js?v=1.1.1';
+import {esc,uid,norm,wardFields,safeUrl} from './model.js?v=1.5.0';
+import {wardReview} from './clinical.js?v=1.5.0';
+import {download} from './store.js?v=1.5.0';
 let wardTab='modern',noteTimer;
 const $=s=>document.querySelector(s);
 const button=(id,text,cls='secondary')=>'<button type="button" class="'+cls+'" data-act="'+id+'">'+esc(text)+'</button>';
@@ -79,3 +79,4 @@ export function bindWards(ctx,id){
  on('ward-copy',async()=>{if(confirm('Bạn đã kiểm tra và loại bỏ mọi thông tin nhận dạng? Nội dung chỉ được sao chép vào clipboard để bạn tự quyết định sử dụng.')){await navigator.clipboard.writeText(wardSummary(w));toast('Đã sao chép')}});
  on('ward-export',()=>{if(confirm('Xuất phiếu học tập cục bộ? Hãy kiểm tra thông tin nhận dạng trước khi chia sẻ.'))download(w.code+'.txt',wardSummary(w),'text/plain;charset=utf-8')});
 }
+

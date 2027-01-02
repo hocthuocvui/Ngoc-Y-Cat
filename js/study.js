@@ -1,4 +1,4 @@
-import {esc,norm,labels,uid,contextOf,related} from './model.js?v=1.2.0';
+import {esc,norm,labels,uid,contextOf,related} from './model.js?v=1.5.0';
 let cfg={mode:'flash',subjects:['herb'],groups:null,count:10,seconds:60,wrong:false,answerFields:['name'],immediate:true,facets:{},facetOpen:['part'],galleryOpen:false,groupOpen:false},run=null,timer=null;
 const modes=[['flash','Flashcard','Ảnh / văn bản, tự đánh giá'],['recognize','Thi nhận diện','Nhập tên mẫu, kiểm tra đáp án'],['station','Chạy trạm','Đếm giờ, tự chuyển trạm'],['quiz','Trắc nghiệm','Một, nhiều đáp án, đúng sai, điền khuyết, ghép cặp'],['essay','Trả bài tự luận','Đối chiếu từ khóa và đáp án mẫu'],['case','Ca lâm sàng','Tình huống mô phỏng, khai thác theo bước'],['osce','OSCE','Checklist, thời gian và điểm'],['progress','Tiến độ','Lịch sử và câu cần ôn']];
 const $=s=>document.querySelector(s);
@@ -156,3 +156,4 @@ export function bindStudy(ctx){
 }
 export function resetStudy(){run=null;cfg.requested=null;clearInterval(timer)}
 function progress(ctx){const h=ctx.state.history,ok=h.filter(x=>x.correct).length,groups=new Map();for(const x of h){const k=(labels[x.subject]||x.subject)+' · '+(x.group||'Chưa phân nhóm'),v=groups.get(k)||[0,0];v[0]++;v[1]+=Number(x.correct);groups.set(k,v)}return '<h1>Tiến độ học tập</h1><div class="grid"><div class="stat"><strong>'+h.length+'</strong><span>Lượt đã học</span></div><div class="stat"><strong>'+ok+'</strong><span>Đúng / đạt</span></div><div class="stat"><strong>'+(h.length?Math.round(ok/h.length*100):0)+'%</strong><span>Tỷ lệ đạt</span></div></div><div class="panel"><h3>Theo môn và nhóm</h3>'+([...groups].map(([k,[n,c]])=>'<div class="list-row"><span>'+esc(k)+'</span><b>'+c+'/'+n+'</b></div>').join('')||'<p>Chưa có tiến độ.</p>')+'</div><div class="panel"><h3>Lịch sử gần đây</h3>'+h.slice(-60).reverse().map(x=>'<div class="list-row"><div><b>'+esc(x.prompt)+'</b><p class="muted">'+esc(x.mode)+' · '+esc(new Date(x.date).toLocaleDateString('vi-VN'))+'</p></div><span>'+ (x.correct?'✓':'Cần ôn')+'</span></div>').join('')+'</div><a class="primary" href="#review">Ôn tiếp</a>'}
+

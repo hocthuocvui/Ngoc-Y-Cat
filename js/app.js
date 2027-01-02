@@ -1,12 +1,20 @@
-import {norm,esc,uid,labels,types,schemas,tree,flatten,combinedTree,findNode,contextOf,safeUrl,isImage,parseCSV,validateRecord,searchRecords,related} from './model.js?v=1.4.1';
-import {load,save as write,dataset,publicRecords,mergeRecords,download,initial} from './store.js?v=1.1.7';
-import {notesPage,bindNotes,wardsPage,bindWards,cleanHTML,imageData} from './personal.js?v=1.3.0';
-import {diseaseSections,diseaseDirectory,bindDisease,folderTree} from './clinical.js?v=1.1.1';
-import {studyPage,bindStudy,resetStudy} from './study.js?v=1.4.7';
+import {norm,esc,uid,labels,types,schemas,tree,flatten,combinedTree,findNode,contextOf,safeUrl,isImage,parseCSV,validateRecord,searchRecords,related} from './model.js?v=1.5.0';
+import {load,save as write,dataset,publicRecords,mergeRecords,download,initial} from './store.js?v=1.5.0';
+import {pageURL,readRoute,decodeHash,validRoute,rewriteLinks} from './routes.js?v=1.5.0';
+let personal,clinical,study;
+let notesPage,bindNotes,wardsPage,bindWards,imageData,diseaseSections,diseaseDirectory,bindDisease,studyPage,bindStudy;
+async function pageModules(kind,id){
+ const todo=[];
+ if(['notes','ward','edit'].includes(kind)||kind==='node'&&['note-tcm','note-modern'].includes(id))todo.push(personal??=import('./personal.js?v=1.5.0').then(m=>{({notesPage,bindNotes,wardsPage,bindWards,imageData}=m)}));
+ if(kind==='record'||kind==='node'&&id==='disease')todo.push(clinical??=import('./clinical.js?v=1.5.0').then(m=>{({diseaseSections,diseaseDirectory,bindDisease}=m)}));
+ if(kind==='study'||kind==='review'&&id&&id!=='flash'&&id!=='compare'&&!id.startsWith('compare/'))todo.push(study??=import('./study.js?v=1.5.0').then(m=>{({studyPage,bindStudy}=m)}));
+ await Promise.all(todo);
+}
+
 const $=s=>document.querySelector(s),app=$('#app'),modal=$('#modal');
 const nav=[['home','☯','Trang chủ'],['library','▤','Thư viện'],['node/tcm','✿','Y học cổ truyền'],['node/modern','✚','Y học hiện đại'],['node/disease','▤','Cẩm nang bệnh lý'],['ward','▧','Sổ tay đi buồng'],['study','▣','Góc học tập'],['notes','▱','Sổ tay cá nhân'],['saved','♡','Nội dung đã lưu'],['ask','◌','Hỏi ChatGPT'],['settings','⚙','Quản trị & sao lưu']];
 let state=initial(),base=[],tax=[],allLoaded=false,renderEpoch=0,activeRoute='',query='',libraryQ='',diagnosisMode='learn',selectedStatus={},recordTab='main';
-const route=()=>decodeURIComponent(location.hash.slice(1)||'home');
+const route=()=>readRoute();
 const hash=(p,id)=>'#'+p+(id?'/'+encodeURIComponent(id):'');
 const nodeList=()=>flatten(combinedTree(state.customTree));
 const records=()=>mergeRecords(base,state);
@@ -24,9 +32,10 @@ const recUrl=id=>hash('record',id);
 const pathOf=id=>{const items=nodeList(),a=[],seen=new Set();while(id&&!seen.has(id)){seen.add(id);const n=items.find(x=>x.id===id);if(!n)break;a.unshift(n);id=n.parent}return a};
 const crumb=id=>'<div class="breadcrumb"><a href="#home">Trang chủ</a>'+pathOf(id).map(n=>' / <a href="'+hash('node',n.id)+'">'+esc(n.title)+'</a>').join('')+'</div>';
 const menu=(items,label='Thao tác')=>'<details class="action-menu"><summary aria-label="'+esc(label)+'" title="'+esc(label)+'">⋯</summary><div class="action-menu-items">'+items+'</div></details>';
-function folderRows(nodes){return '<div class="quiet-folder-list">'+nodes.map(n=>'<div class="quiet-folder">'+(n.children.length?'<details><summary aria-label="Mở hoặc thu gọn '+esc(n.title)+'" title="Mở hoặc thu gọn">›</summary><div class="quiet-folder-children">'+folderRows(n.children)+'</div></details>':'<span class="quiet-folder-spacer"></span>')+'<a class="quiet-folder-link" href="'+hash('node',n.id)+'"><span class="quiet-folder-icon" aria-hidden="true">▱</span><span>'+esc(n.title)+'</span><span class="quiet-folder-end" aria-hidden="true">›</span></a></div>').join('')+'</div>'}
+function folderRows(nodes){return '<div class="quiet-folder-list">'+nodes.map(n=>'<div class="quiet-folder"><span class="quiet-folder-spacer"></span><a class="quiet-folder-link" href="'+hash('node',n.id)+'"><span class="quiet-folder-icon" aria-hidden="true">▱</span><span>'+esc(n.title)+'</span><span class="quiet-folder-end" aria-hidden="true">›</span></a></div>').join('')+'</div>'}
 function navRender(r){$('#navigation').innerHTML=nav.map(([p,i,n])=>'<a href="#'+p+'" class="'+(r===p||r.startsWith(p.split('/')[0]+'/')&&(!p.startsWith('node/')||pathOf(r.split('/')[1]).some(x=>x.id===p.split('/')[1]))?'active':'')+'"><span class="nav-icon">'+i+'</span>'+n+'</a>').join('');const bottom=[['home','☯','Trang chủ'],['library','▤','Thư viện'],['study','▣','Ôn tập'],['notes','▱','Sổ tay'],['more','◉','Cá nhân']];$('#bottom-nav').innerHTML=bottom.map(([p,i,n])=>p==='more'?'<button id="mobile-more" aria-label="Cá nhân và thêm chuyên mục"><span aria-hidden="true">'+i+'</span>'+n+'</button>':'<a href="#'+p+'" class="'+(r===p||r.startsWith(p+'/')||p==='library'&&(['node','review','materia','herbs','formulas','compare','mnemonics','record'].includes(r.split('/')[0]))||p==='node/tcm'&&(['review','materia','herbs','formulas','compare','mnemonics'].includes(r.split('/')[0])||r.startsWith('node/')&&pathOf(r.split('/')[1]).some(x=>x.id==='tcm'))||p==='node/modern'&&r.startsWith('node/')&&pathOf(r.split('/')[1]).some(x=>x.id==='modern')?'active':'')+'"><span aria-hidden="true">'+i+'</span>'+n+'</a>').join('');$('#mobile-more').onclick=()=>$('#sidebar').classList.toggle('open')}
-let lastSharedRefresh=0,loadingShared=null;
+let lastSharedRefresh=0,loadingShared=null,lightLoaded=false;
+async function ensureLight(){if(!lightLoaded&&!allLoaded){base=await dataset('public-extra');lightLoaded=true}}
 async function ensureData(){if(allLoaded&&Date.now()-lastSharedRefresh<3600000)return;if(!loadingShared)loadingShared=Promise.all([publicRecords(),dataset('taxonomy')]).then(([r,t])=>{base=r;tax=t;allLoaded=true;lastSharedRefresh=Date.now()}).finally(()=>{loadingShared=null});return loadingShared}
 function libraryCards(){return '<div class="library-feature-grid"><a class="library-feature feature-tcm" href="#node/tcm"><span class="feature-picture" aria-hidden="true"></span><span class="feature-caption"><span>Y học cổ truyền</span><span aria-hidden="true">›</span></span></a><a class="library-feature feature-modern" href="#node/modern"><span class="feature-picture" aria-hidden="true"></span><span class="feature-caption"><span>Y học hiện đại</span><span aria-hidden="true">›</span></span></a><a class="library-feature feature-disease" href="#node/disease"><span class="feature-picture" aria-hidden="true"></span><span class="feature-caption"><span>Cẩm nang bệnh lý</span><span aria-hidden="true">›</span></span></a></div>'}
 function libraryPage(){return '<div class="breadcrumb"><a href="#home">Trang chủ</a> / Thư viện</div>'+title('Thư viện')+libraryCards()}
@@ -160,19 +169,27 @@ function bindCommon(kind,id,studyCtx){
 }
 async function render(){
  const epoch=++renderEpoch,r=route(),[kind,...parts]=r.split('/'),id=parts.join('/');
- if(kind==='compare'){location.replace(hash('review/compare',id));return}
+ if(kind==='compare'){location.replace(pageURL('review/compare'+(id?'/'+id:'')));return}
  const isReviewCompare=kind==='review'&&parts[0]==='compare';
- if(kind==='study'&&['flash','recognize','quiz','essay','progress'].includes(parts[0])){location.replace(parts[0]==='flash'?'#review/flash/herb'+(parts[1]==='herb'&&parts.length>2?'/'+parts.slice(2).map(encodeURIComponent).join('/'):''):'#study');return}
+ if(kind==='study'&&['flash','recognize','quiz','essay','progress'].includes(parts[0])){location.replace(pageURL(parts[0]==='flash'?'review/flash/herb'+(parts[1]==='herb'&&parts.length>2?'/'+parts.slice(2).join('/'):''):'study'));return}
  if(!state.folders.some(f=>f.id==='notes-cases')&&(kind==='notes'||kind==='review'||kind==='home'||kind==='node'))state.folders.push({id:'notes-cases',title:'Sổ tay ca lâm sàng',parent:null});
- if(r!==activeRoute){if(isReviewCompare||r==='review/flash'||!r.startsWith('study/')&&!r.startsWith('review/'))resetStudy();recordTab='main';libraryQ='';activeRoute=r;window.scrollTo(0,0)}
+ if(r!==activeRoute){recordTab='main';libraryQ='';activeRoute=r;window.scrollTo(0,0)}
  navRender(r);$('#crumb').textContent=isReviewCompare?'So sánh dược liệu':kind==='review'?'Ôn tập':kind==='study'?'Góc học tập':kind==='materia'||kind==='herbs'?'Kho dược liệu':nav.find(([p])=>p===r)?.[2]||pathOf(id).at(-1)?.title||'Ngọc Y Các';$('#sidebar').classList.remove('open');
- try{if(['ward','notes'].includes(kind)&&!allLoaded)try{await ensureData()}catch{};if(!['home','library','ward','notes','ask'].includes(kind)){if(!allLoaded)app.innerHTML='<p class="muted">Đang tải kho kiến thức…</p>';await ensureData()}
+ try{
+ const onlyLight=kind==='node'&&!['herbs','materia','formulas','note-tcm','note-modern'].includes(id)||kind==='review'&&(!id||id==='flash');
+ const noData=['home','library','ask'].includes(kind);
+ const dataTask=noData?Promise.resolve():onlyLight?ensureLight():ensureData();
+ await Promise.all([pageModules(kind,id),['ward','notes'].includes(kind)?dataTask.catch(()=>{}):dataTask]);
  if(epoch!==renderEpoch)return;
  let html,studyCtx;
  if(kind==='review'&&id==='flash/compare'){studyCtx={...ctx(),comparisons:await dataset('comparisons')};if(epoch!==renderEpoch)return;}
  switch(kind){case 'home':html=home();break;case 'library':html=libraryPage();break;case 'node':html=nodePage(id);break;case 'herbs':case 'materia':html=herbLibrary('materia',parts);break;case 'formulas':html=formulaLibrary(parts);break;case 'record':html=recordPage(id);break;case 'search':query=id;html=searchPage();break;case 'study':html=studyPage(ctx(),id||'case','general');break;case 'review':html=isReviewCompare?await comparePage(parts.slice(1).join('/')):id==='flash'?flashHome():id?studyPage(studyCtx||ctx(),id,'review'):reviewHome();break;case 'notes':html=notesPage(ctx(),id);break;case 'ward':html=wardsPage(ctx(),id);break;case 'saved':html=savedPage();break;case 'ask':html=askPage();break;case 'settings':html=settingsPage();break;case 'edit':html=editPage(id);break;case 'mnemonics':html=await mnemonicPage();break;default:html=empty('Không tìm thấy trang')}
- if(epoch!==renderEpoch)return;app.dataset.page=isReviewCompare?'compare':kind;app.innerHTML=html;bindCommon(kind,id,studyCtx);
+ if(epoch!==renderEpoch)return;app.dataset.page=isReviewCompare?'compare':kind;app.innerHTML=html;bindCommon(kind,id,studyCtx);rewriteLinks();document.title=(app.querySelector('h1')?.textContent||'Ngọc Y Các')+' · Ngọc Y Các';
  }catch(e){console.error(e);if(epoch===renderEpoch)app.innerHTML=empty('Không mở được nội dung',e.message+' · Hãy thử tải lại khi có mạng.')}
 }
-async function init(){try{state=await load();applyTheme();$('#theme').onclick=()=>action('theme','');$('#menu').onclick=()=>$('#sidebar').classList.toggle('open');$('#back').onclick=()=>history.length>1?history.back():location.hash='#home';document.addEventListener('click',e=>{document.querySelectorAll('.action-menu[open]').forEach(d=>{if(!d.contains(e.target)||e.target.closest('.action-menu-items a,.action-menu-items button'))d.open=false});if(!e.target.closest('#sidebar,#mobile-more,#menu'))$('#sidebar').classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.action-menu[open]').forEach(d=>d.open=false);$('#sidebar').classList.remove('open')}});window.addEventListener('hashchange',render);await render();setInterval(async()=>{if(document.hidden||!allLoaded)return;try{await ensureData();if(/^(herbs|materia|record|search)(\/|$)/.test(route())&&!document.querySelector('dialog[open]'))render()}catch(e){console.warn(e)}},3600000);if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(console.warn)}catch(e){app.innerHTML=empty('Không mở được bộ nhớ cục bộ','Hãy bật IndexedDB hoặc dùng trình duyệt thông thường. '+e.message)}}
+async function init(){try{const old=decodeHash(location.hash);if(validRoute(old)){location.replace(pageURL(old));return}state=await load();applyTheme();$('#theme').onclick=()=>action('theme','');$('#menu').onclick=()=>$('#sidebar').classList.toggle('open');$('#back').onclick=()=>history.length>1?history.back():location.assign(pageURL('home'));document.addEventListener('click',e=>{document.querySelectorAll('.action-menu[open]').forEach(d=>{if(!d.contains(e.target)||e.target.closest('.action-menu-items a,.action-menu-items button'))d.open=false});if(!e.target.closest('#sidebar,#mobile-more,#menu'))$('#sidebar').classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.action-menu[open]').forEach(d=>d.open=false);$('#sidebar').classList.remove('open')}});window.addEventListener('hashchange',()=>{const r=decodeHash(location.hash);if(validRoute(r))location.replace(pageURL(r));else render()});
+ window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+ new MutationObserver(()=>rewriteLinks()).observe(document.body,{childList:true,subtree:true});
+ rewriteLinks();await render();setInterval(async()=>{if(document.hidden||!allLoaded)return;try{await ensureData();if(/^(herbs|materia|record|search)(\/|$)/.test(route())&&!document.querySelector('dialog[open]'))render()}catch(e){console.warn(e)}},3600000);if('serviceWorker'in navigator)navigator.serviceWorker.register(new URL('sw.js',document.baseURI)).catch(console.warn)}catch(e){app.innerHTML=empty('Không mở được bộ nhớ cục bộ','Hãy bật IndexedDB hoặc dùng trình duyệt thông thường. '+e.message)}}
 init();
+

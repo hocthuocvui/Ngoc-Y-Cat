@@ -32,3 +32,7 @@ Cấu trúc thư mục, dữ liệu thuốc kế thừa, nhập/xuất, liên k�
 
 ## 1.1
 Bổ sung cấu trúc Tứ chẩn nhiều tầng, cây mở/thu gọn, cẩm nang bệnh lý với bộ lọc, so sánh dược liệu từ tài liệu gốc, chế độ nhận diện, trình tạo câu hỏi có trường riêng, liên kết ID bằng danh sách, đối chiếu từ khóa, đánh dấu câu hỏi và liên kết đối chiếu phiếu đi buồng. Nội dung lâm sàng chưa có nguồn vẫn để trống.
+
+
+## 1.5 — Website đa trang
+Mỗi thư mục/bài học có URL và điều hướng tài liệu độc lập. Các chuyên mục chính dùng đường dẫn thư mục tĩnh; các thư mục tạo thêm và hồ sơ động dùng URL `?page=...`. Link hash cũ tự chuyển sang địa chỉ mới. Giao diện, IndexedDB và ID hồ sơ được giữ nguyên trên cùng origin. Trang danh mục chỉ tải dữ liệu bổ sung; kho thuốc, học tập, sổ tay và công cụ chuyên biệt tải dữ liệu/mô-đun khi cần. Service worker chỉ tải trước shell nhỏ, lưu các trang đã truy cập khi có mạng. Nhi khoa có sáu thư mục bài học; nội dung chuyên môn vẫn do người dùng bổ sung/kiểm chứng.

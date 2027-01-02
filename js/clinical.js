@@ -1,4 +1,4 @@
-import {esc,norm,labels,related,wardFields} from './model.js?v=1.1.1';
+import {esc,norm,labels,related,wardFields} from './model.js?v=1.5.0';
 const h=(k,v)=>'#'+k+(v?'/'+encodeURIComponent(v):'');
 const link=(n,p)=>'<a class="secondary" href="'+esc(p)+'">'+esc(n)+'</a>';
 export const diseaseSections=[
@@ -22,3 +22,4 @@ export function wardReview(w,records){
  const a=[...new Map(hits.map(x=>[x.id,x])).values()];
  return '<div class="panel"><h3>Đối chiếu kiến thức đã kiểm chứng</h3><p class="muted">Chỉ liệt kê liên kết từ triệu chứng được đánh dấu có, không xác nhận hội chứng hay tự đề xuất điều trị.</p>'+(a.length?a.map(x=>'<a class="list-row" href="'+h('record',x.id)+'">'+esc(x.title)+' <small>'+esc(labels[x.type])+'</small></a>').join(''):'<p>Chưa có quy tắc / liên kết đã duyệt phù hợp với dữ kiện nhập.</p>')+'</div>';
 }
+

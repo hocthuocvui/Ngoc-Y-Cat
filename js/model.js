@@ -39,6 +39,13 @@ export const tree=[
 ];
 // Folder labels only, not diagnostic claims. Existing IDs retained for saved records.
 const byId=(id,nodes=tree)=>{for(const n of nodes){if(n.id===id)return n;const a=byId(id,n.children);if(a)return a}};
+// Preserve the existing Nhi khoa ID; each new topic is an addressable folder.
+const pediatrics=byId('modern-disease-4');
+pediatrics.children=[
+ node('peds-diarrhea','Tiêu chảy cấp'),node('peds-malnutrition','Suy dinh dưỡng'),
+ node('peds-pneumonia','Viêm phổi trẻ em'),node('peds-nutrition','Nhu cầu dinh dưỡng và ăn dặm'),
+ node('peds-development','Phát triển tâm thần vận động'),node('peds-vaccination','Tiêm chủng')
+];
 const branch=(id,prefix,titles,type='symptom')=>{const n=byId(id);if(n)n.children=list(prefix,titles,type)};
 branch('spirit','spirit',['Đắc thần','Thất thần','Giả thần','Thiểu thần','Thần loạn']);
 branch('other-color','color',['Sắc đỏ','Sắc vàng','Sắc xanh','Sắc đen']);
@@ -67,7 +74,7 @@ export const flatten=(nodes=tree,parent=null)=>nodes.flatMap(n=>[{...n,parent},.
 export function combinedTree(custom=[]){const root=structuredClone(tree),pending=custom.map(x=>({...x,children:[]}));while(pending.length){const i=pending.findIndex(x=>!x.parent||flatten(root).some(n=>n.id===x.parent));if(i<0){root.push(...pending);break}const x=pending.splice(i,1)[0];function add(nodes){for(const n of nodes){if(n.id===x.parent){n.children.push(x);return true}if(add(n.children))return true}return false}if(!x.parent||!add(root))root.push(x)}return root}
 export const findNode=(id,custom=[])=>flatten(combinedTree(custom)).find(n=>n.id===id);
 export const contextOf=record=>['herb','formula','point','modernDrug'].includes(record.type)?'Điều trị':record.type==='symptom'||record.type==='syndrome'?'YHCT':record.type==='disease'?'Bệnh lý':record.type==='skill'?'Kỹ năng lâm sàng':record.type==='modernDrug'||record.type==='test'?'YHHĐ':record.node?.startsWith('modern')?'YHHĐ':record.node?.startsWith('tcm')?'YHCT':'Kiến thức';
-export const safeUrl=s=>{if(typeof s!=='string'||!s.trim())return '';try{const u=new URL(s,location.href);return ['http:','https:'].includes(u.protocol)?u.href:''}catch{return ''}};
+export const safeUrl=s=>{if(typeof s!=='string'||!s.trim())return '';try{const u=new URL(s,document.baseURI);return ['http:','https:'].includes(u.protocol)?u.href:''}catch{return ''}};
 export const isImage=s=>typeof s==='string'&&(/^data:image\/(jpeg|png|webp|gif);base64,/i.test(s)||/^https:\/\//i.test(s)||/^assets\//.test(s));
 export const parseCSV=text=>{let rows=[],row=[],v='',quote=false;for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'){if(quote&&text[i+1]==='"'){v+='"';i++}else quote=!quote}else if(c===','&&!quote){row.push(v);v=''}else if((c==='\r'||c==='\n')&&!quote){if(c==='\r'&&text[i+1]==='\n')i++;row.push(v);rows.push(row);row=[];v=''}else v+=c}if(v||row.length){row.push(v);rows.push(row)}const head=rows.shift()||[];return rows.filter(r=>r.join('').trim()).map(r=>Object.fromEntries(head.map((k,i)=>[k.trim().replace(/^\uFEFF/,''),r[i]||''])))};
 export function validateRecord(r){return r&&typeof r.id==='string'&&r.id.length<=150&&types.includes(r.type)&&typeof r.title==='string'&&r.title.trim()&&(!r.fields||typeof r.fields==='object')&&(!r.images||Array.isArray(r.images)&&r.images.every(isImage))}
@@ -75,3 +82,4 @@ export function searchable(r){return norm([r.title,...(r.aliases||[]),r.type,lab
 export function searchRecords(records,q){const tokens=norm(q).split(' ').filter(Boolean);if(!tokens.length)return [];const direct=records.filter(r=>tokens.every(t=>searchable(r).includes(t))).sort((a,b)=>Number(norm(b.title).includes(norm(q)))-Number(norm(a.title).includes(norm(q))));const ids=new Set(direct.map(r=>r.id));const linked=direct.flatMap(r=>related(records,r)).filter(r=>!ids.has(r.id));return [...direct,...new Map(linked.map(r=>[r.id,r])).values()]}
 export function related(records,r){const links=new Set([...(r.links||[]),...(r.ingredients||[]).map(i=>i.ref)]);return records.filter(x=>x.id!==r.id&&(links.has(x.id)||(x.links||[]).includes(r.id)||(x.ingredients||[]).some(i=>i.ref===r.id)))}
 export const wardFields={modern:['Lý do vào viện','Bệnh sử','SOCRATES','ICE','Triệu chứng kèm theo','Tiền sử','Thuốc đang dùng và dị ứng','Khám tổng quát','Dấu hiệu sinh tồn','Khám tim','Khám phổi','Khám bụng','Khám thần kinh','Khám cơ xương khớp','Khám cơ quan khác','Cận lâm sàng','Tóm tắt','Chẩn đoán sơ bộ','Chẩn đoán phân biệt','Đề nghị cận lâm sàng','Hướng xử trí'],tcm:['Vọng chẩn','Văn chẩn','Vấn chẩn','Thiết chẩn','Khám kinh lạc','Ghi chú tự do','Bệnh danh','Bát cương','Bệnh nguyên','Bệnh vị','Bệnh tính','Bệnh cơ','Hội chứng chính / kiêm','Pháp trị']};
+
